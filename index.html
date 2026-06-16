@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!--Elemento <head> provee información general (metadatos) del documento, incluyendo título y enlaces a las hojas de estilos.-->
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>Nivel 2 Belluccia</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+        <!-- Íconos de Bootstrap-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+        <!-- Tipografías de Google-->
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;family=Montserrat:wght@900&amp;display=swap" rel="stylesheet" />
+
+        <!-- Estilos CSS (incluye Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+
+        <style>
+            body {
+                background-color: #7bdff2;
+                color: #000000;
+                font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            .navbar-brand,
+            .nav-link,
+            .font-alt {
+                font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            .btn {
+                font-family: Helvetica, Arial, sans-serif;
+                font-weight: 400;
+            }
+
+            #mainNav {
+                background-color: #000000;
+            }
+
+            #mainNav .navbar-brand,
+            #mainNav .nav-link,
+            #mainNav .nav-link.active,
+            #mainNav .nav-link:focus {
+                color: #ffffff !important;
+            }
+
+            #mainNav .nav-link:hover,
+            footer a:hover {
+                color: #ff2e93;
+            }
+
+            .btn-primary {
+                background-color: #e50914;
+                border-color: #e50914;
+                color: #ffffff;
+            }
+
+            .btn-primary:hover {
+                background-color: #ff2e93;
+                border-color: #ff2e93;
+            }
+
+            .masthead {
+                background-color: #000000;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .masthead::before {
+                background-image: url("assets/img/estrellas.jpeg");
+                background-position: center;
+                background-size: cover;
+                content: "";
+                inset: 0;
+                opacity: 0.42;
+                position: absolute;
+                z-index: 0;
+            }
+
+            .masthead::after {
+                background: linear-gradient(135deg, rgba(229, 9, 20, 0.72), rgba(255, 46, 147, 0.5), rgba(0, 0, 0, 0.62));
+                content: "";
+                inset: 0;
+                position: absolute;
+                z-index: 1;
+            }
+
+            .masthead > .container {
+                position: relative;
+                z-index: 2;
+            }
+
+            .masthead h1 {
+                color: #ffffff;
+                font-size: calc(1.45rem + 3.3vw);
+                font-weight: 900;
+            }
+
+            .masthead p {
+                color: #ffffff;
+                font-size: 1.35rem;
+                font-weight: 900;
+            }
+
+            .bg-gradient-primary-to-secondary {
+                background: linear-gradient(135deg, #e50914 0%, #ff2e93 52%, #7bdff2 100%) !important;
+            }
+
+            #frase h2 {
+                color: #ffffff;
+                font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                font-size: calc(1.5rem + 2.2vw);
+                font-weight: 900;
+                letter-spacing: 0;
+            }
+
+            #shop {
+                background-color: #000000;
+                color: #ffffff;
+            }
+
+            #shop h2 {
+                color: #ffffff;
+                font-size: clamp(2rem, 4vw, 4rem);
+                font-weight: 900;
+            }
+
+            #shop .shop-kicker {
+                color: #7bdff2;
+                font-weight: 900;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .shop-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.25rem;
+            }
+
+            .shop-card {
+                background-color: #ffffff;
+                border: 3px solid #ff2e93;
+                color: #000000;
+                min-height: 100%;
+                padding: 1rem;
+            }
+
+            .shop-card h3 {
+                color: #000000;
+                font-size: 1rem;
+                font-weight: 900;
+                line-height: 1.15;
+                margin-bottom: 0;
+                text-transform: uppercase;
+            }
+
+            .shop-card p {
+                color: #e50914;
+                font-size: 0.8rem;
+                font-weight: 900;
+                letter-spacing: 0.08em;
+                margin-bottom: 0.75rem;
+                text-transform: uppercase;
+            }
+
+            .shop-visual {
+                align-items: center;
+                background: linear-gradient(135deg, #7bdff2 0%, #ff2e93 100%);
+                display: flex;
+                height: 190px;
+                justify-content: center;
+                margin-bottom: 1rem;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .shop-visual::before {
+                background-color: rgba(255, 255, 255, 0.9);
+                content: "";
+                height: 126px;
+                position: absolute;
+                width: 126px;
+            }
+
+            .shop-visual.disc::after {
+                background: radial-gradient(circle, #000000 0 10px, #ffffff 11px 22px, #ff2e93 23px 64px);
+                border-radius: 50%;
+                box-shadow: 32px 0 0 #e50914;
+                content: "";
+                height: 128px;
+                position: relative;
+                width: 128px;
+            }
+
+            .shop-visual.cd::after {
+                background: radial-gradient(circle, #ffffff 0 9px, #7bdff2 10px 20px, #d9d9d9 21px 62px);
+                border: 5px solid #000000;
+                border-radius: 50%;
+                content: "";
+                height: 124px;
+                position: relative;
+                width: 124px;
+            }
+
+            .shop-visual.merch::after {
+                background-color: #ff2e93;
+                box-shadow: 0 0 0 12px #e50914 inset;
+                color: #000000;
+                content: "STAR";
+                font-size: 1.4rem;
+                font-weight: 900;
+                height: 122px;
+                line-height: 122px;
+                position: relative;
+                text-align: center;
+                width: 118px;
+            }
+
+            @media (max-width: 991.98px) {
+                .shop-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            @media (max-width: 575.98px) {
+                .shop-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .text-gradient {
+                background: linear-gradient(135deg, #e50914 0%, #ff2e93 55%, #00a7d8 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            #features {
+                background-color: #7bdff2;
+                overflow: hidden;
+                position: relative;
+            }
+
+            #features::before {
+                background-image: url("assets/img/movistar-arena.jpg");
+                background-position: center;
+                background-size: cover;
+                content: "";
+                inset: 0;
+                opacity: 0.18;
+                position: absolute;
+                z-index: 0;
+            }
+
+            #features > .container {
+                position: relative;
+                z-index: 1;
+            }
+
+            #features h3 {
+                color: #000000;
+            }
+
+            #features .text-muted {
+                color: #111111 !important;
+            }
+
+            #features h2 {
+                color: #000000;
+                font-size: clamp(2rem, 4vw, 3.8rem);
+                font-weight: 900;
+                margin-bottom: 3rem;
+                text-transform: uppercase;
+            }
+
+            .restriction-icon {
+                color: #ff2e93;
+                font-size: 4rem;
+                line-height: 1;
+            }
+
+            .restriction-img {
+                display: block;
+                filter: brightness(0) saturate(100%) invert(34%) sepia(96%) saturate(3002%) hue-rotate(307deg) brightness(103%) contrast(101%);
+                height: 4rem;
+                margin-left: auto;
+                margin-right: auto;
+                object-fit: contain;
+                width: 4rem;
+            }
+
+            img.img-fluid {
+                aspect-ratio: 1 / 1;
+                border-radius: 50%;
+                object-fit: cover;
+                box-shadow: 0 18px 28px rgba(0, 0, 0, 0.36);
+            }
+
+            footer.bg-black {
+                background-image: linear-gradient(rgba(229, 9, 20, 0.86), rgba(229, 9, 20, 0.86)), url("assets/img/_ (14).jpeg");
+                background-position: center;
+                background-size: cover;
+            }
+
+            footer .text-white-50 {
+                color: #ffffff !important;
+            }
+
+            footer a {
+                color: #ffffff;
+            }
+
+            @media (min-width: 1200px) {
+                .masthead h1 {
+                    font-size: 4.4rem;
+                }
+
+                #frase h2 {
+                    font-size: 3.6rem;
+                }
+            }
+        </style>
+    </head>
+
+
+    <!--El elemento <body> define el cuerpo del HTML, es decir, todo el contenido *visible* en una página web.-->
+    <body id="page-top">
+
+        <!-- Navegación (barra superior)-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+            <div class="container px-5">
+                <a class="navbar-brand fw-bold" href="#page-top">5SOS</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="bi-list"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
+                        <li class="nav-item"><a class="nav-link me-lg-3" href="#frase">album name</a></li>
+                        <li class="nav-item"><a class="nav-link me-lg-3" href="#features">no llevar</a></li>
+                    </ul>
+                    <a class="btn btn-primary rounded-pill px-3 mb-2 mb-lg-0" href="https://www.google.com/maps/place/Movistar+Arena/@-34.5945093,-58.4505761,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb5eb6fb40a93:0x1fcab11b62b55896!8m2!3d-34.5945093!4d-58.4480012!16s%2Fg%2F11h3cbw7zs?entry=ttu&g_ep=EgoyMDI2MDYwOS4wIKXMDSoASAFQAw%3D%3D">
+                        <span class="d-flex align-items-center">
+                            <i class="bi-geo-alt-fill me-2"></i>
+                            <span class="small">Cómo llegar</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+
+        <!-- Portada-->
+        <header class="masthead">
+            <div class="container px-5">
+                <div class="row gx-5 align-items-center">
+                    <div class="col-lg-6">
+
+                        <!-- Texto de la portada-->
+                        <div class="mb-5 mb-lg-0 text-center text-lg-start">
+                            <h1>5SOS LLEGA A ARGENTINA</h1>
+                            <p>la banda australiana llega al movistar arena el 16 de noviembre</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+
+                        <!-- Imagen de la portada-->
+                        <img class="img-fluid d-block mx-auto" src="assets/img/foto portada.jpeg" alt="5 Seconds of Summer" width="408" />
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Módulo corto con una cita-->
+        <aside class="text-center bg-gradient-primary-to-secondary" id="frase">
+            <div class="container px-5">
+                <div class="row gx-5 justify-content-center">
+                    <div class="col-xl-8">
+                        <h2>everyone´s a star tonight</h2>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Módulo de discos y productos-->
+        <section class="py-5" id="shop">
+            <div class="container px-5">
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-5">
+                    <div>
+                        <p class="shop-kicker mb-2">Shop the music</p>
+                        <h2 class="mb-0">Discos y productos</h2>
+                    </div>
+                    <a class="btn btn-primary rounded-pill px-4" href="https://5sos.com/collections/all">Ver tienda</a>
+                </div>
+
+                <div class="shop-grid">
+                    <article class="shop-card">
+                        <div class="shop-visual disc"></div>
+                        <p>Vinilo</p>
+                        <h3>Everyone’s A Star! Exclusive Hot Pink Glitter Vinyl</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual disc"></div>
+                        <p>Picture disc</p>
+                        <h3>Everyone’s A Star! Exclusive Picture Disc</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual cd"></div>
+                        <p>CD</p>
+                        <h3>Everyone’s A Star! CD</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual merch"></div>
+                        <p>Merch</p>
+                        <h3>EVERYONE'S A STAR! Hot Pink Hoodie</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual merch"></div>
+                        <p>Merch</p>
+                        <h3>EVERYONE'S A STAR! Band T-Shirt</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual cd"></div>
+                        <p>Box set</p>
+                        <h3>EVERYONE'S A STAR! CD + T-Shirt Box Set</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual disc"></div>
+                        <p>Vinilo</p>
+                        <h3>Youngblood Vinyl</h3>
+                    </article>
+                    <article class="shop-card">
+                        <div class="shop-visual cd"></div>
+                        <p>CD</p>
+                        <h3>CALM CD</h3>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Módulo grande con 4 íconos-->
+        <section id="features">
+            <div class="container px-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 text-center">
+                        <h2>cosas que no podes llevar al movistar</h2>
+                    </div>
+                </div>
+                <div class="row gx-5 align-items-center">
+                    <div class="col-lg-8 order-lg-1 mb-5 mb-lg-0">
+                        <div class="container-fluid px-5">
+                            <div class="row gx-5">
+                                <div class="col-md-6 mb-5">
+
+                                    <!-- Ícono 1-->
+                                    <div class="text-center">
+                                        <i class="bi-umbrella icon-feature restriction-icon d-block mb-3"></i>
+                                        <h3 class="font-alt">Paraguas</h3>
+                                        <p class="text-muted mb-0">No se permite entrar con paraguas porque pueden bloquear la vista y ocupar espacio en sectores con mucha gente.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-5">
+
+                                    <!-- Ícono 2-->
+                                    <div class="text-center">
+                                        <img class="restriction-img mb-3" src="assets/botella.png" alt="Botella de plastico" />
+                                        <h3 class="font-alt">Botella de plastico</h3>
+                                        <p class="text-muted mb-0">Las botellas no pueden ingresar para evitar objetos sueltos dentro del campo y mantener despejados los accesos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-5 mb-md-0">
+
+                                    <!-- Ícono 3-->
+                                    <div class="text-center">
+                                        <img class="restriction-img mb-3" src="assets/perro.webp" alt="Perro" />
+                                        <h3 class="font-alt">Perro</h3>
+                                        <p class="text-muted mb-0">No se puede entrar con mascotas porque el ruido, las luces y la cantidad de personas pueden estresarlas.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <!-- Ícono 4-->
+                                    <div class="text-center">
+                                        <img class="restriction-img mb-3" src="assets/hamburguesa.png" alt="Hamburguesa" />
+                                        <h3 class="font-alt">Hamburguesa</h3>
+                                        <p class="text-muted mb-0">No se permite ingresar con comida externa para cuidar la higiene del lugar y cumplir las normas del estadio.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 order-lg-0">
+
+                        <!-- Imagen del módulo de íconos-->
+                        <img class="img-fluid d-block mx-auto" src="assets/img/foto final.jpg" alt="Imagen final de 5 Seconds of Summer" width="408" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Pie de página (footer)-->
+        <footer class="bg-black text-center py-5">
+            <div class="container px-5">
+                <div class="text-white-50 small">
+                    <div class="mb-2">Seguilos en todos lados</div>
+                    <a href="https://www.youtube.com/@5SOS">Youtube</a>
+                    <span class="mx-1">&middot;</span>
+                    <a href="https://www.instagram.com/5sos/">Instagram</a>
+                    <span class="mx-1">&middot;</span>
+                    <a href="https://www.tiktok.com/@5sos?lang=es">Tik tok</a>
+                </div>
+            </div>
+        </footer>
+
+
+        <!-- JavaScript de Bootstrap-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        
+        <!-- JavaScript del sitio-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>
